@@ -1,0 +1,5 @@
+functional_type,package_alpha,package_beta,rule,package_components,internal_code,MAG_count
+Functional type C,Present,Present,Both demo marker packages are present.,Package alpha and package beta are public-safe marker combinations.,TYPE_C,45
+Functional type B,Incomplete,Present,Package beta is present; package alpha is incomplete.,Package alpha and package beta are public-safe marker combinations.,TYPE_B,38
+Functional type A,Present,Absent,Package alpha is present; package beta is absent.,Package alpha and package beta are public-safe marker combinations.,TYPE_A,34
+Background,Incomplete,Absent,Neither complete demo marker package is met.,This category may still contain individual markers; it only means the complete demo package rule is not met.,BACKGROUND,84

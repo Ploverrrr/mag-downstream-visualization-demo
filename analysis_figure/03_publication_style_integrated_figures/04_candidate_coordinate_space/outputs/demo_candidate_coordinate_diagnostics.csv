@@ -1,0 +1,9 @@
+metric,value
+n_demo_MAGs,201
+n_highlighted_MAGs,15
+n_selected_representatives,4
+axis_1_variance_proxy,2.0036
+axis_2_variance_proxy,1.1248
+coordinate_source,fully_simulated_candidate_coordinate_clusters
+loading_source,fully_simulated_demo_module_directions
+source_data_version,source_table_structure_converted_to_public_safe_demo

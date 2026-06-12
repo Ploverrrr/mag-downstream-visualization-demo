@@ -1,0 +1,8 @@
+metric,value
+n_demo_MAGs,201
+n_highlighted_MAGs,18
+n_selected_representatives,8
+axis_1_variance_proxy,1.7016
+axis_2_variance_proxy,1.0515
+coordinate_source,fully_simulated_strategy_space_clusters
+source_data_version,source_table_structure_converted_to_public_safe_demo

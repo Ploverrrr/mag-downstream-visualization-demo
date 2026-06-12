@@ -1,0 +1,21 @@
+public-safe candidate coordinate-space explanation
+==================================================
+
+1. Purpose
+- This figure demonstrates a candidate-coordinate visualization for selecting representative MAGs.
+- It uses anonymized MAG IDs, generic candidate types, regenerated coordinates, and regenerated abundance/contribution values.
+
+2. Main visual layers
+- Grey points show all demo MAGs.
+- Colored points show highlighted candidate MAGs.
+- Point size represents demo mean abundance.
+- The labelled version marks selected representative demo MAGs.
+- The loading version adds generic module directions as optional interpretation aids.
+
+3. Public-safe boundaries
+- No original MAG identifiers, private sample groups, gene names, contaminant names, or project-specific mechanism labels are retained.
+- Coordinates and module labels are public-safe regenerated demo values.
+
+4. Interpretation boundary
+- This module demonstrates figure design and candidate-selection workflow.
+- Demo values should not be interpreted as biological or environmental results.

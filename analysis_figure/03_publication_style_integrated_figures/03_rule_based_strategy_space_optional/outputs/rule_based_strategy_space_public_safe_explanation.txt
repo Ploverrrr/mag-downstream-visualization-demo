@@ -1,0 +1,28 @@
+public-safe optional rule-based strategy-space explanation
+==========================================================
+
+1. Purpose
+- This optional figure demonstrates a rule-based MAG strategy-space visualization.
+- It uses anonymized MAG IDs, generic strategy types, regenerated axis values, and regenerated abundance/contribution scores.
+
+2. Main visual layers
+- Grey points show all demo MAGs.
+- Colored points show highlighted demo MAGs assigned to public-safe strategy types.
+- Point size represents demo mean abundance.
+- The labelled version marks selected representative demo MAGs.
+
+3. Public-safe boundaries
+- No original MAG identifiers, private sample groups, gene names, contaminant names, or project-specific mechanism labels are retained.
+- Strategy axes are public-safe regenerated demo axes.
+- Values are for workflow demonstration only.
+
+4. Interpretation boundary
+- This module is optional and demonstrates figure design rather than standard MAG downstream analysis.
+- Demo values should not be interpreted as biological or environmental results.
+
+Additional public-safety notes:
+- Strategy-space coordinates are fully simulated.
+- No original PC1/PC2 coordinates are reused.
+- No original coordinate distances or separation structure are reused.
+- This module does not use loading arrows; therefore there is no original loading direction reuse.
+

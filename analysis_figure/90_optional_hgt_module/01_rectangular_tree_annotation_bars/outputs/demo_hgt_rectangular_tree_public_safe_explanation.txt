@@ -1,0 +1,20 @@
+public-safe rectangular tree explanation
+========================================
+
+1. Purpose
+- This figure demonstrates a rectangular tree view with annotation bars.
+- It uses a public-safe demo tree and anonymized metadata.
+
+2. Visual layers
+- Grey small tips show background demo candidates.
+- Highlighted tips show focused demo candidates and references.
+- Six annotation bars show confidence, dominant group, high-group flag, mobile context, functional group, and support category.
+
+3. Public-safe boundaries
+- Original tip labels, candidate IDs, gene IDs, sample labels, lineage labels, functional labels, and reference accessions are replaced.
+- The tree topology is used only as a public-safe visualization scaffold.
+
+4. Interpretation boundary
+- This is a demo visualization of phylogenetic dispersion and mobility-context annotation.
+- It does not demonstrate confirmed gene transfer.
+- Demo values and labels should not be interpreted as biological or environmental results.

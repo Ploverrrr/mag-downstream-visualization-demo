@@ -1,0 +1,22 @@
+# Prokka
+conda activate prokka
+cd path/to/your/annotation_working_directory
+bash prokka/prokka.sh
+
+
+# KEGG
+conda activate metagenome
+cd path/to/your/annotation_working_directory
+bash kegg/run_kegg_kofamscan.sh
+
+
+# CAZy
+conda activate CAZy
+cd path/to/your/annotation_working_directory
+bash cazy/run_cazy.sh
+
+
+# PhyloPhlAn / Circos
+conda activate PhyloPhlAn
+cd path/to/your/annotation_working_directory
+bash phylo/run_phylo_circos.sh

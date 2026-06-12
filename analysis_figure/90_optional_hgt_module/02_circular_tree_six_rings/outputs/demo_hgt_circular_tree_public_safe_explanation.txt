@@ -1,0 +1,28 @@
+public-safe circular tree with fixed label radius and six rings
+==============================================================
+
+This panel preserves the final six-ring circular tree layout while replacing private labels and metadata with public-safe demo labels.
+
+Branch-length display:
+- new_branch_length = log1p(branch_length / median_positive_branch_length)
+- The median is calculated from positive branch lengths in the public-safe demo tree.
+- The transform is used for visualization/readability only.
+
+Outputs:
+- demo_hgt_circular_tree_log_scaled_fixed_label_radius_six_ring_with_legend.pdf/png
+- demo_hgt_circular_tree_log_scaled_fixed_label_radius_six_ring_no_legend.pdf/png
+
+Design notes:
+- Terminal labels are shown for public-safe candidate/reference identity.
+- Terminal labels are placed at a fixed outer label radius.
+- Labels remain between tree tips and the six tile annotation rings.
+- Dense all-tip tick markers are not drawn.
+- Focused and reference tips retain short leaders.
+- Strong and moderate highlighted terminal tips are drawn as larger colored circles with black outlines.
+- References are black triangles.
+- Six tile-style annotation rings are shown from inside to outside: confidence, dominant group, high-group flag, mobile context, functional group, and mobility-context support.
+
+Interpretation boundary:
+- This is a demo visualization of phylogenetic dispersion and mobility-context annotation.
+- It does not demonstrate confirmed gene transfer.
+- Demo labels and values should not be interpreted as biological or environmental results.

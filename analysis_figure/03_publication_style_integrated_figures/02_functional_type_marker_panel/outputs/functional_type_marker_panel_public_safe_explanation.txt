@@ -1,0 +1,23 @@
+public-safe functional-type marker panel explanation
+====================================================
+
+1. Purpose
+- This figure demonstrates a publication-style marker-support panel for MAG functional types.
+- It uses public-safe functional type names, generic marker labels, generic module groups, and regenerated demo values.
+
+2. Main visual layers
+- The main panel summarizes marker prevalence across functional types.
+- Point fill represents MAG proportion.
+- Point size represents demo-group weighted prevalence.
+- The classification-rule figure documents how the public-safe functional types are defined.
+- The marker-definition figure documents what each public-safe marker column means.
+- The top-MAG supplement shows marker presence/absence in selected demo MAGs.
+
+3. Public-safe boundaries
+- No original MAG IDs, private sample groups, contaminant names, gene names, or project-specific mechanism claims are retained.
+- Marker labels are generic placeholders.
+- Values are regenerated demo values for workflow demonstration.
+
+4. Interpretation boundary
+- These outputs demonstrate figure design and reproducible plotting workflow.
+- The demo values should not be interpreted as biological or environmental results.

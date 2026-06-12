@@ -1,0 +1,13 @@
+demo_tip_id,demo_mag_id,demo_gene_id,support_level,selection_note,focused_rank
+DEMO_TIP_133,MAG_133,GENE_133,strong_candidate,Strong mobility-context candidate,1
+DEMO_TIP_111,MAG_111,GENE_111,strong_candidate,Strong mobility-context candidate,2
+DEMO_TIP_131,MAG_131,GENE_131,strong_candidate,Strong mobility-context candidate,3
+DEMO_TIP_160,MAG_160,GENE_160,moderate,Moderate mobility-context candidate,7
+DEMO_TIP_078,MAG_078,GENE_078,moderate,Moderate mobility-context candidate,8
+DEMO_TIP_159,MAG_159,GENE_159,moderate,Moderate mobility-context candidate,10
+DEMO_TIP_004,MAG_004,GENE_004,weak_contextual,Contextual representative candidate,13
+DEMO_TIP_144,MAG_144,GENE_144,weak_contextual,Contextual representative candidate,14
+DEMO_TIP_127,MAG_127,GENE_127,weak_contextual,Contextual representative candidate,15
+DEMO_TIP_056,MAG_056,GENE_056,weak_contextual,Contextual representative candidate,16
+DEMO_TIP_128,MAG_128,GENE_128,weak_contextual,Contextual representative candidate,17
+DEMO_TIP_129,MAG_129,GENE_129,weak_contextual,Contextual representative candidate,18

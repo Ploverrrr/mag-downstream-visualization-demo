@@ -1,0 +1,14 @@
+Public-safe multi-module trait-space demo.
+
+This folder demonstrates the plotting workflow and figure style using generated demo data.
+The public plotting script reads only outputs/demo_trait_space_plotting_table.csv and outputs/demo_trait_space_loadings.csv.
+
+Privacy and safety notes:
+- MAG identifiers are replaced with demo IDs.
+- Taxon labels are replaced with toy labels.
+- Functional groups are replaced with generic demo categories.
+- Trait-space coordinates are fully simulated and do not reuse original PC1/PC2 values.
+- Loading arrows are fully simulated and do not reuse original loading directions.
+- Abundance and contribution values are regenerated as demo values.
+
+The figures should be interpreted as workflow/style demonstrations, not as scientific results.

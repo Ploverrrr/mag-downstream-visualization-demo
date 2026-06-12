@@ -12,7 +12,7 @@ The project starts after MAG/bin generation and focuses on downstream work:
 - demonstrating MAG-level visualizations, marker panels, candidate-space figures, and tree annotation layouts;
 - documenting which materials are intentionally excluded from a public repository.
 
-This is not a full raw-read metagenomics pipeline and should not be interpreted as a release of scientific results.
+This is not a full raw-read metagenomics pipeline and should not be interpreted as a release of scientific results. This demo focuses on downstream MAG interpretation and visualization rather than raw-read processing or genome binning.
 
 ## What This Repository Demonstrates
 
@@ -36,6 +36,38 @@ This is not a full raw-read metagenomics pipeline and should not be interpreted 
     ├── 03_publication_style_integrated_figures/  # Included public-safe demo figures
     └── 90_optional_hgt_module/                   # Included public-safe tree layouts
 ```
+
+## Selected Demo Outputs
+
+**Functional annotation summary**
+
+![Functional annotation summary](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/figures/functional_type_marker_panel_main.png)
+
+*Functional annotation summary showing marker evidence across public-safe demo MAG functional types.*
+
+**Integrated MAG trait-space visualization**
+
+![Integrated MAG trait-space visualization](analysis_figure/03_publication_style_integrated_figures/01_multi_module_trait_space/figures/multi_module_trait_space_with_loadings_arrows_readability_fix.png)
+
+*Integrated trait-space visualization pattern using regenerated public-safe MAG demo coordinates.*
+
+**MAG-level candidate-space visualization**
+
+![MAG-level candidate-space visualization](analysis_figure/03_publication_style_integrated_figures/04_candidate_coordinate_space/figures/candidate_coordinate_space_main.png)
+
+*MAG-level candidate-space example showing public-safe candidate highlighting from toy workflow outputs.*
+
+**Phylogenetic tree with annotation bars**
+
+![Phylogenetic tree with annotation bars](analysis_figure/90_optional_hgt_module/01_rectangular_tree_annotation_bars/figures/demo_hgt_rectangular_tree_annotation_bars.png)
+
+*Phylogenetic tree with mobility-context annotation bars, shown as a public-safe HGT-context visualization pattern.*
+
+**Circular HGT-context tree-ring visualization**
+
+![Circular HGT-context tree-ring visualization](analysis_figure/90_optional_hgt_module/02_circular_tree_six_rings/figures/demo_hgt_circular_tree_log_scaled_fixed_label_radius_six_ring_with_legend.png)
+
+*Circular HGT-context tree-ring visualization using toy MAG labels and simulated annotation tracks.*
 
 ## Quick Start
 

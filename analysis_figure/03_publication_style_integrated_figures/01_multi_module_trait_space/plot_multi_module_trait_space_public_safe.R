@@ -284,10 +284,10 @@ save_plot_pair(
 )
 
 # -----------------------------
-# Diagnostic plot 3: original-style public-safe version
+# Diagnostic plot 3: reference-layout public-safe version
 # -----------------------------
 
-diagnostic_trait_space_original_style_plot <- diagnostic_trait_space_base_style_plot +
+demo_diagnostic_trait_space_reference_layout_plot <- diagnostic_trait_space_base_style_plot +
   theme(
     panel.border = element_rect(fill = NA, linewidth = 0.35),
     legend.position = "right"
@@ -298,8 +298,8 @@ diagnostic_trait_space_original_style_plot <- diagnostic_trait_space_base_style_
   )
 
 save_plot_pair(
-  diagnostic_trait_space_original_style_plot,
-  "diagnostic_trait_space_original_style",
+  demo_diagnostic_trait_space_reference_layout_plot,
+  "demo_diagnostic_trait_space_reference_layout",
   width = 7.2,
   height = 5.4
 )
@@ -498,7 +498,7 @@ writeLines(explanation_text, explanation_file)
 message("Generated public-safe trait-space figures:")
 message("  - ", file.path(figures_dir, "diagnostic_trait_space_all_points.pdf"))
 message("  - ", file.path(figures_dir, "diagnostic_trait_space_base_style.pdf"))
-message("  - ", file.path(figures_dir, "diagnostic_trait_space_original_style.pdf"))
+message("  - ", file.path(figures_dir, "demo_diagnostic_trait_space_reference_layout.pdf"))
 message("  - ", file.path(figures_dir, "multi_module_trait_space_clean_with_module_legend.pdf"))
 message("  - ", file.path(figures_dir, "multi_module_trait_space_with_loadings_arrows.pdf"))
 message("  - ", file.path(figures_dir, "multi_module_trait_space_with_loadings_arrows_readability_fix.pdf"))

@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 
 """
-根据 raw count matrix 和 toy abundance 计算 weighted functional potential。
+Calculate weighted functional potential from a raw count matrix and toy abundance table.
 
-公式：
+Formula:
 weighted_abundance(feature, sample)
 = sum_over_MAG [ feature_count(MAG, feature) × abundance(MAG, sample) ]
 """

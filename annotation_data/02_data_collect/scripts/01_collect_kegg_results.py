@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 
 """
-收集 KEGG/KOfamScan 注释结果，整理成：
+Collect KEGG/KOfamScan annotation results into:
 1. kegg_annotation_long.csv
 2. kegg_raw_counts.csv
 
-设计原则：
-- 不依赖固定列数
-- 逐行识别 K00000 格式 KO
-- 不写死私人路径、MAG 数量、KO 数量
+Design notes:
+- Do not rely on a fixed number of columns.
+- Detect K00000-format KO identifiers line by line.
+- Do not hard-code private paths, MAG counts, or KO counts.
 """
 
 from __future__ import annotations
@@ -34,33 +34,33 @@ def parse_args() -> argparse.Namespace:
 
 def find_kegg_files(kegg_dir: Path) -> list[Path]:
     """
-    每个 MAG 只读取一个核心 KO-gene 表。
+    Read one core KO-gene table per MAG.
 
-    当前上游 KEGG workflow 会产生多种文件：
-    - *_kegg.txt                         <- 需要读取
-    - *_kegg_raw.txt                     <- KofamScan raw，可能与 *_kegg.txt 重复
-    - *_kegg_annotation.txt              <- KO annotation table，不用于计数
-    - *_kegg_pathway*.txt                <- pathway 层级结果，不用于 KO 计数
+    The upstream KEGG workflow can produce several file types:
+    - *_kegg.txt                         <- core table to read
+    - *_kegg_raw.txt                     <- raw KofamScan output; may duplicate *_kegg.txt
+    - *_kegg_annotation.txt              <- KO annotation table; not used for counting
+    - *_kegg_pathway*.txt                <- pathway-level results; not used for KO counting
 
-    因此这里优先选择每个 MAG 目录下的 *_kegg.txt。
+    Therefore, this function prioritizes *_kegg.txt within each MAG directory.
     """
     selected: dict[str, Path] = {}
 
-    # 优先选择严格命名的核心文件：bin.X_kegg.txt
+    # Prioritize strictly named core files such as bin.X_kegg.txt.
     for path in sorted(kegg_dir.rglob("*_kegg.txt")):
         if not path.is_file():
             continue
 
         name = path.name.lower()
 
-        # 明确排除非核心表
+        # Exclude non-core tables explicitly.
         if any(keyword in name for keyword in ["raw", "annotation", "pathway", "num", "level", "mapping"]):
             continue
 
         mag_id = infer_mag_id(path)
         selected[mag_id] = path
 
-    # 如果没有找到 *_kegg.txt，再兜底读取 *_kegg_raw.txt
+    # Fall back to *_kegg_raw.txt only when no *_kegg.txt files are available.
     if not selected:
         for path in sorted(kegg_dir.rglob("*_kegg_raw.txt")):
             if not path.is_file():
@@ -73,7 +73,7 @@ def find_kegg_files(kegg_dir: Path) -> list[Path]:
 
 def infer_mag_id(path: Path) -> str:
     """
-    result/kegg/bin.1/bin.1_kegg.txt 这种结构优先用父目录名。
+    Prefer the parent directory name for paths such as result/kegg/bin.1/bin.1_kegg.txt.
     """
     parent = path.parent.name
     if parent not in {"kegg", "result", "."}:
@@ -94,8 +94,8 @@ def infer_mag_id(path: Path) -> str:
 
 def parse_line_for_record(line: str) -> tuple[str | None, str]:
     """
-    从任意一行里提取 KO ID。
-    gene_id 用第一个非 KO 字段兜底。
+    Extract a KO ID from a free-form line.
+    Use the first non-KO field as a fallback gene_id.
     """
     line = line.strip()
     if not line or line.startswith("#"):
@@ -107,7 +107,7 @@ def parse_line_for_record(line: str) -> tuple[str | None, str]:
 
     ko_id = ko_match.group(0)
 
-    # 用 tab/空格/逗号切分，找一个不像 KO 的字段作为 gene_id
+    # Split on tabs, spaces, or commas and use the first non-KO token as gene_id.
     parts = re.split(r"[\t,\s]+", line)
     gene_id = ""
     for part in parts:
@@ -169,7 +169,7 @@ def main() -> None:
 
     long_df = pd.concat(records, ignore_index=True)
 
-    # 避免同一个文件里重复行导致过度计数：同 MAG + KO + gene + source 去重
+    # Avoid over-counting repeated lines within one file.
     long_df = long_df.drop_duplicates(
         subset=["mag_id", "ko_id", "gene_id", "source_file"]
     )

@@ -22,7 +22,7 @@
 #   figures/top_mag_marker_supplement.pdf/png
 #
 # Diagnostic output:
-#   outputs/diagnostic_functional_type_marker_panel_original_style.pdf/png
+#   outputs/demo_diagnostic_functional_type_marker_panel_reference_layout.pdf/png
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -586,10 +586,10 @@ top_plot <- ggplot(
   )
 
 # -----------------------------
-# Original-style diagnostic figure
+# Reference-layout diagnostic figure
 # -----------------------------
 
-save_original_style_diagnostic_plot <- function(file_path, device = c("pdf", "png")) {
+save_reference_layout_diagnostic_plot <- function(file_path, device = c("pdf", "png")) {
   device <- match.arg(device)
 
   if (device == "pdf") {
@@ -728,13 +728,13 @@ save_pdf_png(
   height = 5.75
 )
 
-save_original_style_diagnostic_plot(
-  file.path(output_dir, "diagnostic_functional_type_marker_panel_original_style.pdf"),
+save_reference_layout_diagnostic_plot(
+  file.path(output_dir, "demo_diagnostic_functional_type_marker_panel_reference_layout.pdf"),
   device = "pdf"
 )
 
-save_original_style_diagnostic_plot(
-  file.path(output_dir, "diagnostic_functional_type_marker_panel_original_style.png"),
+save_reference_layout_diagnostic_plot(
+  file.path(output_dir, "demo_diagnostic_functional_type_marker_panel_reference_layout.png"),
   device = "png"
 )
 
@@ -781,4 +781,4 @@ message("Done.")
 message("Main RStudio preview: print(main_plot)")
 message("Auxiliary preview:")
 message("  print(top_plot)")
-message("Original-style diagnostic written to: outputs/diagnostic_functional_type_marker_panel_original_style.pdf/png")
+message("Reference-layout demo diagnostic written to: outputs/demo_diagnostic_functional_type_marker_panel_reference_layout.pdf/png")

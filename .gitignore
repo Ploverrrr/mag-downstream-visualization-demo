@@ -1,57 +1,59 @@
-macOS
-
+# macOS and editor artifacts
 .DS_Store
+._*
+.vscode/
+.idea/
 
-R temporary files
-
+# R temporary files and local project state
 .Rhistory
 .RData
 .Rproj.user/
 Rplots.pdf
 
-Python temporary files
-
-pycache/
-*.pyc
+# Python temporary files and notebook checkpoints
+__pycache__/
+*.py[cod]
 *.pyo
 *.pyd
 .ipynb_checkpoints/
+.pytest_cache/
 
-Logs
-
+# Logs and runtime scratch files
 logs/*.log
+**/logs/*.log
 *.log
+result/logs/
+result/tmp/
+tmp/
+temp/
 
-Local/private inputs and outputs
-
-_private
-private_*
-backup
+# Local/private working folders
+_private/
+private_*/
+backup/
 *.bak
-.bak_
+.bak_*
 
-Private MAG/bin input files
-
+# Private MAG/bin input files and sequence-derived annotation outputs.
+# Keep these local unless they are explicitly public, toy, and intentionally
+# documented. The repository should not contain private genomes or proteins.
 *.fa
 *.fasta
 *.fna
 *.faa
-*.gbk
-*.gff
 *.ffn
 *.frn
+*.gbk
+*.gff
 *.sqn
 *.tbl
 
-Raw sequencing files
-
+# Raw sequencing files and alignment/assembly intermediates.
+# This demo starts downstream of raw-read processing.
 *.fastq
 *.fq
 *.fastq.gz
 *.fq.gz
-
-Alignment and assembly intermediates
-
 *.sam
 *.bam
 *.bai
@@ -59,24 +61,28 @@ Alignment and assembly intermediates
 *.vcf
 *.bcf
 
-Large or external annotation databases
-
+# External annotation databases and large reference resources.
+# These resources must be downloaded/prepared locally under their own licenses
+# and are intentionally excluded from the public repository.
 databases/
 database/
 db/
 DB/
+*_db/
+*_database/
 kofam/
 KOfam/
-KEGG/
 eggNOG/
 eggnog/
 diamond/
 DIAMOND/
-CAZy/
-cazy/
 GTDB/
 gtdb/
 prokka_db/
+checkm_db/
+CheckM/
+BacMet/
+bacmet/
 interproscan/
 pfam/
 Pfam/
@@ -85,8 +91,7 @@ UniRef/
 nr/
 nt/
 
-Common database/index file types
-
+# Database/index file types commonly produced by DIAMOND, HMMER, BLAST, etc.
 *.dmnd
 *.hmm
 *.h3f
@@ -100,8 +105,9 @@ Common database/index file types
 *.nsq
 *.nhr
 
-External reference or mapping tables that should be prepared locally
-
+# External reference or mapping tables that should be prepared locally.
+# Examples include KEGG/KOfam, GO, COG, CAZy, eggNOG, Prokka, CheckM, BacMet,
+# and other database-derived resources. Do not redistribute licensed mappings.
 ko_list
 ko_mapping.txt
 pathway_annotation.txt
@@ -110,8 +116,15 @@ go.annotation.txt
 cog_anno.txt
 cog_category.txt
 
-Archives
+# Module-specific external resources referenced by demo scripts.
+# These rules intentionally ignore databases inside script folders while
+# leaving annotation_data/01_annotation/cazy/ and kegg/ themselves trackable.
+annotation_data/01_annotation/cazy/CAZy/
+annotation_data/01_annotation/cazy/*.dmnd
+annotation_data/01_annotation/kegg/profiles/
+annotation_data/01_annotation/go/eggnog/
 
+# Archive bundles and compressed dumps
 *.zip
 *.tar
 *.tar.gz

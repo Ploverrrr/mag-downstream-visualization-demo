@@ -2,17 +2,17 @@
 # -*- coding: utf-8 -*-
 
 """
-根据 raw count 表中的 MAG ID 生成 public-safe toy metadata。
+Generate public-safe toy metadata from MAG IDs in raw count tables.
 
-输出：
+Outputs:
 1. abundance_demo.csv
 2. design_demo.csv
 3. taxonomy_demo.csv
 
-说明：
-- abundance 是模拟值，只用于演示 weighted matrix 计算
-- taxonomy 是 toy taxonomy，不代表真实 MAG 分类
-- design 是 6 samples / 2 groups 的简单示例
+Notes:
+- abundance contains simulated values for demonstrating weighted matrix calculations.
+- taxonomy contains toy labels and does not represent real MAG classification.
+- design is a simple example with six samples and two groups by default.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def make_design(sample_ids: list[str], group_count: int) -> pd.DataFrame:
 def make_abundance(mag_ids: list[str], sample_ids: list[str], seed: int) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
 
-    # toy abundance：每个样本内归一化到 1
+    # Normalize toy abundance values within each sample to sum to 1.
     matrix = rng.gamma(shape=2.0, scale=1.0, size=(len(mag_ids), len(sample_ids)))
     matrix = matrix / matrix.sum(axis=0, keepdims=True)
 

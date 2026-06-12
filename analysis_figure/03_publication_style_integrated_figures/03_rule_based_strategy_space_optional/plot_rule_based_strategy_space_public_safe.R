@@ -18,7 +18,7 @@
 #   figures/rule_based_strategy_space_labelled.pdf/png
 #
 # Diagnostic outputs:
-#   outputs/diagnostic_rule_based_strategy_space_original_style.pdf/png
+#   outputs/demo_diagnostic_rule_based_strategy_space_reference_layout.pdf/png
 #   outputs/rule_based_strategy_space_plot_data_public_safe.csv
 #   outputs/rule_based_strategy_space_public_safe_explanation.txt
 
@@ -366,10 +366,10 @@ if (requireNamespace("ggrepel", quietly = TRUE)) {
 }
 
 # -----------------------------
-# Original-style diagnostic figure
+# Reference-layout diagnostic figure
 # -----------------------------
 
-save_original_style_diagnostic_plot <- function(file_path, device = c("pdf", "png")) {
+save_reference_layout_diagnostic_plot <- function(file_path, device = c("pdf", "png")) {
   device <- match.arg(device)
 
   if (device == "pdf") {
@@ -539,13 +539,13 @@ save_pdf_png(
   height = 4.55
 )
 
-save_original_style_diagnostic_plot(
-  file.path(output_dir, "diagnostic_rule_based_strategy_space_original_style.pdf"),
+save_reference_layout_diagnostic_plot(
+  file.path(output_dir, "demo_diagnostic_rule_based_strategy_space_reference_layout.pdf"),
   device = "pdf"
 )
 
-save_original_style_diagnostic_plot(
-  file.path(output_dir, "diagnostic_rule_based_strategy_space_original_style.png"),
+save_reference_layout_diagnostic_plot(
+  file.path(output_dir, "demo_diagnostic_rule_based_strategy_space_reference_layout.png"),
   device = "png"
 )
 
@@ -589,4 +589,4 @@ if (interactive()) {
 message("Done.")
 message("Main RStudio preview: print(strategy_space_main_plot)")
 message("Labelled preview: print(strategy_space_labelled_plot)")
-message("Original-style diagnostic written to: outputs/diagnostic_rule_based_strategy_space_original_style.pdf/png")
+message("Reference-layout demo diagnostic written to: outputs/demo_diagnostic_rule_based_strategy_space_reference_layout.pdf/png")

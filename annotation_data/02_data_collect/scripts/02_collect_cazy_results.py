@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-收集 CAZy .sum 结果，整理成：
+Collect CAZy .sum results into:
 1. cazy_annotation_long.csv
 2. cazy_raw_counts.csv
 """
@@ -54,8 +54,8 @@ def read_sum_file(path: Path) -> pd.DataFrame:
             parts = re.split(r"\t|,", line)
             family = parse_cazy_family(parts[0])
 
-            # 兼容旧 .sum：family, group, count
-            # 如果 count 不在第 3 列，就从行里找最后一个数字
+            # Support legacy .sum rows formatted as family, group, count.
+            # If count is not in the third column, use the last numeric field.
             count = None
             if len(parts) >= 3:
                 try:
@@ -119,7 +119,7 @@ def main() -> None:
         .reset_index()
     )
 
-    # count 如果都是整数，转成 int
+    # Store count-like feature columns as integers after rounding.
     feature_cols = [c for c in raw_counts.columns if c != "mag_id"]
     raw_counts[feature_cols] = raw_counts[feature_cols].round().astype(int)
 

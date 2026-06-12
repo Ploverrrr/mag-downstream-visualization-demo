@@ -1,205 +1,150 @@
-MAG downstream annotation and visualization demo
+# MAG Downstream Visualization Demo
 
-This repository contains a public-facing demonstration of a MAG downstream annotation and visualization workflow.
+This repository is a public-safe portfolio demo of downstream metagenomic MAG analysis organization. It shows how R, Python, and Bash can be used to organize functional annotation outputs, apply MAG-level summary and quality-filtering logic, and generate reproducible visualization modules without publishing private sequence data, raw reads, external databases, or manuscript-sensitive results.
 
-The project has two main parts:
+## Overview
 
-1. annotation_data/
-    Scripts for MAG/bin annotation processing and downstream data collection.
-2. analysis_figure/
-    Scripts and public-safe demonstration figures for MAG-level downstream visualization.
+The project starts after MAG/bin generation and focuses on downstream work:
 
-This repository is designed as a portfolio-style workflow demo. It shows how MAG annotation outputs can be organized, summarized, and visualized in a reproducible project structure.
+- organizing annotation scripts for Prokka/COG, KEGG/KOfam, GO/eggNOG, CAZy, and optional phylogenetic context;
+- collecting annotation outputs into plotting-ready summary tables;
+- preparing toy/public-safe MAG metadata, abundance, and weighted functional matrices;
+- demonstrating MAG-level visualizations, marker panels, candidate-space figures, and tree annotation layouts;
+- documenting which materials are intentionally excluded from a public repository.
 
-Data and privacy notice
+This is not a full raw-read metagenomics pipeline and should not be interpreted as a release of scientific results.
 
-This repository does not contain private research data.
+## What This Repository Demonstrates
 
-The following materials are intentionally not included:
+- Reproducible scientific workflow layout for MAG downstream analysis.
+- Functional annotation output integration across common bioinformatics tools.
+- MAG-level filtering and summarization patterns for quality-controlled downstream tables.
+- Public-safe conversion of private research-derived workflow structure into toy/simulated demo materials.
+- R-based figure modules, Python data wrangling scripts, and Bash orchestration.
+- Documentation choices for a GitHub portfolio repository.
 
-* private MAG/bin FASTA files;
-* private annotation outputs;
-* local runtime logs;
-* large annotation databases;
-* redistributed KEGG/KOfam/GO/COG/CAZy reference or mapping tables;
-* private file paths;
-* private study-derived sequence identifiers.
+## Repository Structure
 
-Some figure modules contain simulated or public-safe demo tables and figures. These files are included only to demonstrate plotting style and workflow structure. They should not be interpreted as scientific results.
-
-Repository structure
-
+```text
 .
 ├── annotation_data/
-│   ├── 01_annotation/
-│   └── 02_data_collect/
+│   ├── 01_annotation/          # Annotation workflow scripts/templates
+│   └── 02_data_collect/        # Python/Bash collection and toy-metadata scripts
 └── analysis_figure/
-    ├── 01_standard_abundance_taxonomy_figures/
-    ├── 02_standard_function_figures/
-    ├── 03_publication_style_integrated_figures/
-    └── 90_optional_hgt_module/
+    ├── 01_standard_abundance_taxonomy_figures/   # Template abundance/taxonomy plots
+    ├── 02_standard_function_figures/             # Template function-summary plots
+    ├── 03_publication_style_integrated_figures/  # Included public-safe demo figures
+    └── 90_optional_hgt_module/                   # Included public-safe tree layouts
+```
 
-1. Annotation workflow
+## Quick Start
 
-The annotation_data/ folder contains scripts for processing MAG/bin annotation results.
+Run commands from the repository root unless a module command explicitly changes into a module folder.
 
-Main components include:
+The included demo figures are in `analysis_figure/03_publication_style_integrated_figures/` and `analysis_figure/90_optional_hgt_module/`. Each module reads public-safe demo CSV/Newick files already present in its local `outputs/` folder and writes figures to its local `figures/` folder.
 
-* Prokka / COG-related processing scripts;
-* KEGG / KOfam-style processing scripts;
-* GO / eggNOG-style processing scripts;
-* CAZy-style processing scripts;
-* optional phylogenetic/circos-related scripts;
-* data collection scripts for organizing annotation summaries.
-
-Important note
-
-This repository does not include the databases or reference tables required by these tools.
-
-Before running the annotation scripts, users should prepare the required databases and mapping files locally, following the documentation and license terms of each external resource.
-
-Examples of external resources that may be required include:
-
-* Prokka databases;
-* COG annotation/category tables;
-* KOfam profile database and KO list;
-* KEGG or KO-to-pathway mapping tables;
-* eggNOG / emapper databases;
-* CAZy / DIAMOND databases;
-* other local reference files required by the user’s own workflow.
-
-Private annotation outputs and database-derived mapping tables are not redistributed in this repository.
-
-2. Data collection workflow
-
-The annotation_data/02_data_collect/ folder contains scripts for collecting and organizing annotation outputs into summary tables that can be used for downstream plotting.
-
-This part is intended to show the structure of a reproducible data collection workflow.
-
-Users should provide their own public or toy annotation outputs when running these scripts.
-
-3. Standard analysis figures
-
-The following folders contain standard plotting scripts:
-
-* analysis_figure/01_standard_abundance_taxonomy_figures/
-* analysis_figure/02_standard_function_figures/
-
-These modules are kept as script templates. Their generated outputs/ and figures/ folders are intentionally left without private data.
-
-To use these modules, prepare public or toy input tables following the expected columns in each script, then run the corresponding plotting script.
-
-4. Publication-style public-safe demo figures
-
-The folder analysis_figure/03_publication_style_integrated_figures/ contains public-safe demonstration figure modules.
-
-These modules use simulated or generalized demo data to demonstrate figure design and workflow structure.
-
-Included modules:
-
-* multi-module trait-space visualization;
-* functional marker panel visualization;
-* optional rule-based strategy-space visualization;
-* candidate coordinate-space visualization.
-
-Public-safety principles used in these modules include:
-
-* demo MAG identifiers only;
-* toy taxonomic labels;
-* simulated coordinate spaces where relevant;
-* no original PCA coordinate reuse;
-* no original loading-direction reuse where loading arrows are shown;
-* regenerated abundance or contribution values;
-* no private file paths or original sequence identifiers.
-
-These figures are intended as workflow and visualization demonstrations, not as scientific conclusions.
-
-5. Optional HGT-style tree visualization
-
-The folder analysis_figure/90_optional_hgt_module/ contains optional phylogenetic-context figure layouts.
-
-Included modules:
-
-* rectangular tree with annotation bars;
-* circular tree with multiple annotation rings.
-
-The HGT-style demo trees use public-safe simulated data:
-
-* original gene/MAG/reference labels are not included;
-* original tree topology is not reused;
-* branch lengths are simulated;
-* annotation categories are generalized.
-
-These figures demonstrate layout and visualization methods only. They are not evidence for specific HGT events.
-
-Requirements
-
-The workflow uses a mixture of shell, Python, and R scripts.
-
-Common R packages used in the figure modules include:
-
-* ggplot2
-* dplyr
-* readr
-* tibble
-* stringr
-
-Optional tree-plotting modules may require additional R packages such as:
-
-* ape
-* ggtree
-* treeio
-* ggnewscale
-
-Python scripts mainly use standard data-processing libraries such as pandas.
-
-Exact dependencies may vary by module.
-
-Reproducing the demo figures
-
-Each plotting module should be run from its own folder.
-
-For example:
-
+```bash
 cd analysis_figure/03_publication_style_integrated_figures/01_multi_module_trait_space
 Rscript plot_multi_module_trait_space_public_safe.R
 
-Each module reads its own local outputs/ inputs and writes figures to its own figures/ folder.
+cd ../02_functional_type_marker_panel
+Rscript plot_functional_type_marker_panel_public_safe.R
 
-What this repository is useful for
+cd ../03_rule_based_strategy_space_optional
+Rscript plot_rule_based_strategy_space_public_safe.R
 
-This repository demonstrates:
+cd ../04_candidate_coordinate_space
+Rscript plot_candidate_coordinate_space_public_safe.R
 
-* organization of MAG downstream annotation workflows;
-* public-safe cleanup of private research-derived workflows;
-* modular downstream visualization structure;
-* reproducible figure scripting;
-* MAG-level functional interpretation figure design;
-* tree annotation and ring-layout visualization styles.
+cd ../../90_optional_hgt_module/01_rectangular_tree_annotation_bars
+Rscript plot_hgt_rectangular_tree_public_safe.R
 
-What this repository is not
+cd ../02_circular_tree_six_rings
+Rscript plot_hgt_circular_tree_public_safe.R
+```
 
-This repository is not:
+The standard abundance/taxonomy/function modules under `analysis_figure/01_standard_abundance_taxonomy_figures/` and `analysis_figure/02_standard_function_figures/` are templates. Their required toy input tables are not included yet, so they are not part of the current quick-start reproduction path.
 
-* a release of the original research dataset;
-* a complete MAG pipeline from raw reads;
-* a benchmark dataset;
-* a redistribution of external annotation databases;
-* evidence for specific ecological, functional, or HGT claims.
+## Annotation And Data Collection
 
-Future extension
+The annotation scripts in `annotation_data/01_annotation/` are workflow templates. They expect local public/toy MAG inputs and locally prepared databases or mapping files. Run them from an annotation working directory that contains `bin_raw/` and produces `result/`.
 
-A future extension is to test this workflow on a small, fully public MAG/bin dataset unrelated to the original private study.
+The data collection module can then gather annotation summaries into plotting-ready tables. See `annotation_data/02_data_collect/README.md` for details.
 
-That public-data case study should document:
+Example from the repository root, assuming annotation outputs already exist under `annotation_data/01_annotation/result/`:
 
-* public data source;
-* access date;
-* license or reuse notes;
-* number of MAGs/bins tested;
-* modules tested;
-* required inputs;
-* generated outputs;
-* limitations.
+```bash
+bash annotation_data/02_data_collect/run_data_collect.sh \
+  --project-root annotation_data \
+  --analysis-root analysis_figure \
+  --samples 6 \
+  --groups 2
+```
 
-Once completed, it can be documented separately in docs/public_data_test_note.md.
+## Public Safety And Data Privacy
+
+This repository is designed for public GitHub upload. It does not intentionally include:
+
+- private MAG/bin FASTA, FAA, FNA, FASTQ, BAM, SAM, or assembly/intermediate files;
+- private annotation outputs or real sample identifiers;
+- private file paths;
+- raw sequencing data;
+- external annotation databases;
+- database-derived mapping tables with unclear redistribution rights;
+- manuscript figures or unpublished scientific claims.
+
+Some included figures and tables are simulated or generalized demo materials. They demonstrate workflow organization and visualization style only.
+
+## Intentionally Excluded Resources
+
+Prepare these locally if you want to run the full annotation templates:
+
+- Prokka databases and local Prokka outputs;
+- COG annotation/category mapping tables;
+- KOfam profile database and `ko_list`;
+- KEGG or KO-to-pathway mapping tables;
+- eggNOG/emapper databases and GO mapping tables;
+- CAZy/DIAMOND databases;
+- CheckM, BacMet, GTDB, or other external reference databases.
+
+These resources may be large, licensed, private, or database-derived, so they are ignored by `.gitignore` and should not be redistributed in this repository.
+
+## Requirements
+
+Core tools used across the demo:
+
+- Bash
+- Python 3 with `pandas`
+- R with packages such as `ggplot2`, `dplyr`, `readr`, `tibble`, `stringr`, and `tidyr`
+
+Optional tree modules may also require:
+
+- `ape`
+- `ggtree`
+- `treeio`
+- `ggnewscale`
+
+Annotation templates may require external command-line tools such as Prokka, KofamScan, eggNOG-mapper, DIAMOND, PhyloPhlAn, and Circos, depending on the module.
+
+## Skills Demonstrated
+
+- Scientific workflow organization and documentation.
+- Public-safe repository cleanup for bioinformatics projects.
+- R visualization scripting for MAG-level interpretation.
+- Python-based table collection and weighted-matrix generation.
+- Bash workflow orchestration.
+- Conservative handling of external databases, raw sequence files, and private research outputs.
+
+## License And Reuse
+
+Code in this repository is released under the MIT License. See `LICENSE` for details.
+
+The included demo data and figures are toy/sanitized examples for workflow demonstration only. They should not be interpreted as real biological results or reused for scientific inference.
+
+## Limitations
+
+- This is not an end-to-end raw-read pipeline.
+- The included public-safe figures are not biological conclusions.
+- Standard figure templates currently need toy/public input tables before they can be run.
+- Exact software environments are documented at a high level; a future improvement would add `environment.yml`, `renv.lock`, or container instructions.
+- A future extension could test the workflow on a small, fully public MAG/bin dataset with documented accession, license, and reuse notes.

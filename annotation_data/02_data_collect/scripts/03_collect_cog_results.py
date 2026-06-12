@@ -2,16 +2,16 @@
 # -*- coding: utf-8 -*-
 
 """
-收集 COG summary 结果，整理成：
+Collect COG summary results into:
 1. cog_annotation_long.csv
 2. cog_raw_counts.csv
 3. cog_category_annotation.csv
 
-设计原则：
-- 只从 *_cog_sum.txt 读取 COG 单字母 category + count
-- 不把 description 当成矩阵 feature
-- description 使用标准 COG category map 补充
-- 不写死私人路径
+Design notes:
+- Read only one-letter COG category counts from *_cog_sum.txt.
+- Do not treat descriptions as matrix features.
+- Add descriptions from a standard COG category map.
+- Do not hard-code private paths.
 """
 
 from __future__ import annotations
@@ -71,8 +71,8 @@ def infer_mag_id(path: Path) -> str:
 
 def find_cog_sum_files(cog_dir: Path) -> list[Path]:
     """
-    只读取 *_cog_sum.txt。
-    不读取 *_cog_sum_annotation.txt，避免 description 被当成 feature。
+    Read only *_cog_sum.txt files.
+    Do not read *_cog_sum_annotation.txt, so descriptions are not treated as features.
     """
     files = sorted(cog_dir.rglob("*_cog_sum.txt"))
     return files
@@ -80,7 +80,7 @@ def find_cog_sum_files(cog_dir: Path) -> list[Path]:
 
 def parse_count_line(line: str) -> tuple[str | None, float | None]:
     """
-    兼容以下格式：
+    Support formats such as:
     C    79
     C,79
     C    xxx    79
@@ -100,7 +100,7 @@ def parse_count_line(line: str) -> tuple[str | None, float | None]:
             code = p
             break
 
-    # 找最后一个数值字段作为 count
+    # Use the last numeric field as the count.
     for p in reversed(parts):
         try:
             count = float(p)

@@ -101,7 +101,25 @@ The standard abundance/taxonomy/function modules under `analysis_figure/01_stand
 
 The annotation scripts in `annotation_data/01_annotation/` are workflow templates. They expect local public/toy MAG inputs and locally prepared databases or mapping files. Run them from an annotation working directory that contains `bin_raw/` and produces `result/`.
 
+Before running annotation modules, use the local read-only checker to inspect required commands, input folders, and database placeholders:
+
+```bash
+bash annotation_data/01_annotation/check_annotation_dependencies.sh
+```
+
+You can also check one module at a time:
+
+```bash
+bash annotation_data/01_annotation/check_annotation_dependencies.sh --module prokka
+bash annotation_data/01_annotation/check_annotation_dependencies.sh --module kegg
+bash annotation_data/01_annotation/check_annotation_dependencies.sh --module cazy
+bash annotation_data/01_annotation/check_annotation_dependencies.sh --module go
+bash annotation_data/01_annotation/check_annotation_dependencies.sh --module phylo
+```
+
 The data collection module can then gather annotation summaries into plotting-ready tables. See `annotation_data/02_data_collect/README.md` for details.
+
+Environment notes and verified external-resource download sources are documented in `annotation_data/01_annotation/RESOURCE_PREPARATION.md`.
 
 Example from the repository root, assuming annotation outputs already exist under `annotation_data/01_annotation/result/`:
 

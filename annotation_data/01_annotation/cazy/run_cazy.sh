@@ -12,7 +12,13 @@ CAZY_DIR="${WORK_DIR}/result/cazy"
 LOG_DIR="${WORK_DIR}/result/logs"
 TMP_DIR="${WORK_DIR}/result/tmp/cazy"
 
-CAZY_DB="${SCRIPT_DIR}/CAZy/CAZyDB.07262023.dmnd"
+CAZY_DB_LEGACY="${SCRIPT_DIR}/CAZy/CAZyDB.07262023.dmnd"
+CAZY_DB_CURRENT="${SCRIPT_DIR}/CAZy/CAZy.dmnd"
+CAZY_DB="$CAZY_DB_LEGACY"
+
+if [ ! -e "$CAZY_DB" ] && [ -e "$CAZY_DB_CURRENT" ]; then
+  CAZY_DB="$CAZY_DB_CURRENT"
+fi
 COUNT_CAZY="${SCRIPT_DIR}/count_cazy.py"
 
 CAZY_GROUP_R="${SCRIPT_DIR}/cazy_group.R"

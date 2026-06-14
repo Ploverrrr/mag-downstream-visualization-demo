@@ -123,6 +123,8 @@ annotation_data/01_annotation/cazy/CAZy/
 annotation_data/01_annotation/cazy/*.dmnd
 annotation_data/01_annotation/kegg/profiles/
 annotation_data/01_annotation/go/eggnog/
+annotation_data/01_annotation/*/resource_downloads/
+annotation_data/01_annotation/phylophlan_databases/
 
 # Archive bundles and compressed dumps
 *.zip

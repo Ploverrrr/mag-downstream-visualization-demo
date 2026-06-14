@@ -12,6 +12,7 @@ PHYLO_DIR="${WORK_DIR}/result/phylo"
 CIRCOS_DIR="${WORK_DIR}/result/circos"
 LOG_DIR="${WORK_DIR}/result/logs"
 TMP_DIR="${WORK_DIR}/result/tmp/phylo_circos"
+PHYLO_DATABASES_DIR="${WORK_DIR}/phylophlan_databases"
 
 TREE_R="${SCRIPT_DIR}/tree_bins_circ.R"
 CONF_CHR_R="${SCRIPT_DIR}/conf.chr.R"
@@ -35,6 +36,7 @@ echo "Script directory:  ${SCRIPT_DIR}"
 echo "Prokka directory:  ${PROKKA_DIR}"
 echo "Phylo output:      ${PHYLO_DIR}"
 echo "Circos output:     ${CIRCOS_DIR}"
+echo "Phylo databases:   ${PHYLO_DATABASES_DIR}"
 echo "Threads:           ${THREADS}"
 echo "Log file:          ${LOG_FILE}"
 echo "==========================================="
@@ -132,6 +134,7 @@ else
       --diversity high \
       -o "$PHYLO_OUTPUT_DIR" \
       "${CONFIG_OPT[@]}" \
+      --databases_folder "$PHYLO_DATABASES_DIR" \
       --configs_folder "$SCRIPT_DIR" \
       --nproc "$THREADS" \
       > "${PHYLO_DIR}/phylophlan.log" 2>&1; then

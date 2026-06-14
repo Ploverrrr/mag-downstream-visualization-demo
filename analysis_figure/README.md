@@ -1,186 +1,128 @@
-Public-safe MAG downstream visualization workflow
+# Analysis Figure Modules
 
-This repository contains a public-safe demonstration of downstream MAG analysis and visualization workflows.
+This folder contains public-safe MAG downstream visualization modules.
 
-The figures and tables in this repository are designed to demonstrate:
+The plotting code is organized into two categories:
 
-* how MAG-level annotation summaries can be organized;
-* how functional marker panels can be visualized;
-* how trait-space / strategy-space / candidate-space plots can be produced;
-* how optional phylogenetic context figures can be structured;
-* how private research-derived workflows can be converted into reproducible public demo materials.
+- standard analysis templates that require user-provided or locally generated summary tables under `analysis_figure/data/`;
+- publication-style public-safe demo modules that include sanitized/simulated input tables in each module's `outputs/` folder and can be rerun directly.
 
-Important note on data safety
+None of the figures should be interpreted as scientific results. They demonstrate workflow organization, data handling, and visualization style.
 
-This repository does not contain the original private research data.
+## Data Safety
 
-All public demo inputs have been anonymized, generalized, or simulated for demonstration purposes.
+This repository does not include original private research data.
 
-In particular:
+Public demo inputs are anonymized, generalized, or simulated:
 
-* original MAG/bin IDs have been replaced with demo IDs;
-* original contig, gene, protein, and accession identifiers are not included;
-* original taxonomic labels have been replaced with toy labels;
-* original PCA coordinates are not reused in the coordinate-space demo modules;
-* original loading directions are not reused in the coordinate/loading demo modules;
-* the HGT tree demo uses random topology and simulated branch lengths;
-* figures should be interpreted as workflow/style demonstrations, not as scientific results.
+- original MAG/bin IDs are replaced with demo IDs;
+- original contig, gene, protein, and accession identifiers are not included;
+- original taxonomic labels are replaced with toy labels;
+- original coordinate spaces, loading directions, and branch lengths are not reused;
+- optional tree examples use public-safe demo topology and simulated metadata.
 
-Repository structure
+Do not commit private abundance tables, real sample metadata, private annotation outputs, or external databases.
 
-.
-├── 03_publication_style_integrated_figures/
-│   ├── 01_multi_module_trait_space/
-│   ├── 02_functional_type_marker_panel/
-│   ├── 03_rule_based_strategy_space_optional/
-│   └── 04_candidate_coordinate_space/
-└── 90_optional_hgt_module/
-    ├── 01_rectangular_tree_annotation_bars/
-    └── 02_circular_tree_six_rings/
+## Directory Overview
 
-Figure modules
+```text
+analysis_figure/
+├── data/                                      # User-provided or locally generated standard inputs
+├── 01_standard_abundance_taxonomy_figures/   # Standard abundance/taxonomy templates
+├── 02_standard_function_figures/             # Standard function-summary templates
+├── 03_publication_style_integrated_figures/  # Public-safe demo figures with included inputs
+└── 90_optional_hgt_module/                   # Public-safe tree-layout demos with included inputs
+```
 
-01_multi_module_trait_space
+## Standard Template Modules
 
-Demonstrates a multi-module trait-space plotting workflow.
+These modules read shared inputs from `analysis_figure/data/`. They are templates for local analysis and are not part of the default public quick-start unless compatible data tables have been prepared.
 
-Public-safety policy:
+### Abundance And Taxonomy
 
-* demo MAG IDs only;
-* toy taxonomic labels;
-* simulated trait-space coordinates;
-* simulated module loading arrows;
-* regenerated abundance and contribution values.
+| Module | Main script | Required inputs |
+| --- | --- | --- |
+| `01_taxonomy_composition` | `plot_taxonomy_composition.R` | `abundance_demo.csv`, `design_demo.csv`, `taxonomy_demo.csv` |
+| `02_abundance_pcoa` | `plot_abundance_pcoa.R` | `abundance_demo.csv`, `design_demo.csv` |
+| `03_top_mag_abundance_heatmap` | `plot_top_mag_abundance_heatmap.R` | `abundance_demo.csv`, `design_demo.csv`, `taxonomy_demo.csv` |
+| `04_alpha_diversity_optional` | `plot_alpha_diversity_optional.R` | `abundance_demo.csv`, `design_demo.csv` |
 
-Main script:
+### Function Summaries
 
-cd 03_publication_style_integrated_figures/01_multi_module_trait_space
+| Module | Main script | Required inputs |
+| --- | --- | --- |
+| `01_kegg_weighted_summary` | `plot_kegg_weighted_summary.R` | `kegg_weighted_long.csv` |
+| `02_cazy_weighted_summary` | `plot_cazy_weighted_summary.R` | `cazy_weighted_long.csv`, `cazy_annotation_long.csv` |
+| `03_cog_category_summary` | `plot_cog_category_summary.R` | `cog_weighted_long.csv`, `cog_category_annotation.csv` |
+
+The shared input tables can be created locally with:
+
+```bash
+bash annotation_data/02_data_collect/run_data_collect.sh \
+  --project-root annotation_data \
+  --analysis-root analysis_figure
+```
+
+For real analysis, provide your own abundance and design files:
+
+```bash
+bash annotation_data/02_data_collect/run_data_collect.sh \
+  --project-root annotation_data \
+  --analysis-root analysis_figure \
+  --abundance-file /path/to/abundance.csv \
+  --design-file /path/to/design.csv
+```
+
+The default no-abundance mode generates `abundance_demo.csv`, `design_demo.csv`, and `taxonomy_demo.csv` for public-safe testing only.
+
+## Public-Safe Demo Modules
+
+These modules include their own public-safe inputs in local `outputs/` folders and can be rerun directly.
+
+### Integrated Figure Demos
+
+```bash
+cd analysis_figure/03_publication_style_integrated_figures/01_multi_module_trait_space
 Rscript plot_multi_module_trait_space_public_safe.R
 
-02_functional_type_marker_panel
-
-Demonstrates a functional marker summary panel and supplementary marker visualization.
-
-Public-safety policy:
-
-* demo feature and MAG identifiers;
-* generalized functional marker categories;
-* demo prevalence and summary values.
-
-Main script:
-
-cd 03_publication_style_integrated_figures/02_functional_type_marker_panel
+cd ../02_functional_type_marker_panel
 Rscript plot_functional_type_marker_panel_public_safe.R
 
-03_rule_based_strategy_space_optional
-
-Demonstrates an optional rule-based strategy-space visualization.
-
-Public-safety policy:
-
-* demo MAG IDs only;
-* toy taxonomic labels;
-* simulated strategy-space coordinates;
-* no original PC1/PC2 coordinate reuse;
-* no original coordinate-distance or separation-structure reuse;
-* no original loading direction reuse because this module does not use loading arrows.
-
-Main script:
-
-cd 03_publication_style_integrated_figures/03_rule_based_strategy_space_optional
+cd ../03_rule_based_strategy_space_optional
 Rscript plot_rule_based_strategy_space_public_safe.R
 
-04_candidate_coordinate_space
-
-Demonstrates a candidate coordinate-space plotting workflow with public-safe loading arrows.
-
-Public-safety policy:
-
-* demo MAG IDs only;
-* toy taxonomic labels;
-* simulated coordinate clusters;
-* simulated loading directions;
-* regenerated abundance and contribution values.
-
-Main script:
-
-cd 03_publication_style_integrated_figures/04_candidate_coordinate_space
+cd ../04_candidate_coordinate_space
 Rscript plot_candidate_coordinate_space_public_safe.R
+```
 
-90_optional_hgt_module
+### Optional HGT-Context Demos
 
-Demonstrates optional phylogenetic-context figure layouts.
-
-This module contains two public-safe HGT-style tree visualizations:
-
-90_optional_hgt_module/
-├── 01_rectangular_tree_annotation_bars/
-└── 02_circular_tree_six_rings/
-
-Public-safety policy:
-
-* all original gene/MAG/reference labels are replaced;
-* original tree topology is not reused;
-* branch lengths are simulated;
-* tree figures are intended as layout and visualization demos only.
-
-Main scripts:
-
-cd 90_optional_hgt_module/01_rectangular_tree_annotation_bars
+```bash
+cd analysis_figure/90_optional_hgt_module/01_rectangular_tree_annotation_bars
 Rscript plot_hgt_rectangular_tree_public_safe.R
+
 cd ../02_circular_tree_six_rings
 Rscript plot_hgt_circular_tree_public_safe.R
+```
 
-Requirements
+## R Package Requirements
 
-The plotting scripts are written in R.
+Core plotting packages used across modules include:
 
-Core R packages used across modules include:
+```text
+ggplot2, dplyr, readr, tidyr, tibble, stringr, scales
+```
 
-* ggplot2
-* dplyr
-* readr
-* tibble
-* stringr
+Additional packages may be needed for selected modules:
 
-The optional HGT tree modules may additionally require tree-plotting packages such as:
+```text
+vegan, pheatmap, RColorBrewer, ape, ggtree, treeio, ggnewscale
+```
 
-* ape
-* ggtree
-* treeio
-* ggnewscale
+Exact requirements vary by module. If a package is missing, install it in your local R environment before rerunning that module.
 
-Exact package requirements may vary by module.
+## Output Convention
 
-Reproducing figures
+Each module writes derived tables to its local `outputs/` folder and figures to its local `figures/` folder.
 
-Run each module from its own directory. For example:
-
-cd 03_publication_style_integrated_figures/01_multi_module_trait_space
-Rscript plot_multi_module_trait_space_public_safe.R
-
-Each module reads public-safe demo inputs from its own outputs/ folder and writes figures to its own figures/ folder.
-
-What this repository is useful for
-
-This repository is intended to show:
-
-* reproducible organization of MAG downstream visualization scripts;
-* public-safe conversion of private research workflows into demo materials;
-* figure design for MAG-level functional interpretation;
-* annotation-bar and ring-based tree visualization styles;
-* modular project structure for environmental microbiome / MAG analysis outputs.
-
-What this repository is not
-
-This repository is not:
-
-* a release of the original research dataset;
-* a source of scientific conclusions;
-* a benchmark dataset;
-* a complete MAG analysis pipeline from raw reads;
-* evidence for specific ecological, functional, or HGT claims.
-
-Future extension
-
-A useful next step is to test the workflow on fully public MAG/bin data. That version could become a separate branch or subfolder using public genomes, public annotations, and fully reproducible input preparation scripts.
+Standard modules consume shared inputs from `analysis_figure/data/`; public-safe demo modules consume local demo inputs from their own `outputs/` folder.

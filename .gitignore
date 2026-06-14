@@ -126,6 +126,20 @@ annotation_data/01_annotation/go/eggnog/
 annotation_data/01_annotation/*/resource_downloads/
 annotation_data/01_annotation/phylophlan_databases/
 
+# Shared analysis inputs and standard-template outputs may be generated from
+# private local abundance, metadata, or annotation tables. Keep them local by
+# default; commit only explicitly public-safe demo files.
+analysis_figure/data/*.csv
+analysis_figure/data/*.tsv
+analysis_figure/01_standard_abundance_taxonomy_figures/*/outputs/*
+!analysis_figure/01_standard_abundance_taxonomy_figures/*/outputs/README.md
+analysis_figure/01_standard_abundance_taxonomy_figures/*/figures/*
+!analysis_figure/01_standard_abundance_taxonomy_figures/*/figures/README.md
+analysis_figure/02_standard_function_figures/*/outputs/*
+!analysis_figure/02_standard_function_figures/*/outputs/README.md
+analysis_figure/02_standard_function_figures/*/figures/*
+!analysis_figure/02_standard_function_figures/*/figures/README.md
+
 # Archive bundles and compressed dumps
 *.zip
 *.tar

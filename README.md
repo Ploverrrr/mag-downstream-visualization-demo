@@ -95,7 +95,7 @@ cd ../02_circular_tree_six_rings
 Rscript plot_hgt_circular_tree_public_safe.R
 ```
 
-The standard abundance/taxonomy/function modules under `analysis_figure/01_standard_abundance_taxonomy_figures/` and `analysis_figure/02_standard_function_figures/` are templates. Their required toy input tables are not included yet, so they are not part of the current quick-start reproduction path.
+The standard abundance/taxonomy/function modules under `analysis_figure/01_standard_abundance_taxonomy_figures/` and `analysis_figure/02_standard_function_figures/` are templates. They require compatible shared tables under `analysis_figure/data/`, which can be generated locally from public/toy annotation outputs or built from user-provided abundance/design tables.
 
 ## Annotation And Data Collection
 
@@ -117,7 +117,7 @@ bash annotation_data/01_annotation/check_annotation_dependencies.sh --module go
 bash annotation_data/01_annotation/check_annotation_dependencies.sh --module phylo
 ```
 
-The data collection module can then gather annotation summaries into plotting-ready tables. See `annotation_data/02_data_collect/README.md` for details.
+The data collection module can then gather annotation summaries into plotting-ready tables. It supports raw count collection, public-safe demo metadata generation, and user-provided abundance/design files for weighted functional matrices. See `annotation_data/02_data_collect/README.md` for details.
 
 Environment notes and verified external-resource download sources are documented in `annotation_data/01_annotation/RESOURCE_PREPARATION.md`.
 
@@ -129,6 +129,16 @@ bash annotation_data/02_data_collect/run_data_collect.sh \
   --analysis-root analysis_figure \
   --samples 6 \
   --groups 2
+```
+
+For real local abundance/design tables, pass them explicitly instead of renaming them as demo files:
+
+```bash
+bash annotation_data/02_data_collect/run_data_collect.sh \
+  --project-root annotation_data \
+  --analysis-root analysis_figure \
+  --abundance-file /path/to/abundance.csv \
+  --design-file /path/to/design.csv
 ```
 
 ## Public Safety And Data Privacy
@@ -195,6 +205,6 @@ The included demo data and figures are toy/sanitized examples for workflow demon
 
 - This is not an end-to-end raw-read pipeline.
 - The included public-safe figures are not biological conclusions.
-- Standard figure templates currently need toy/public input tables before they can be run.
+- Standard figure templates need compatible public/toy or locally generated input tables before they can be run.
 - Exact software environments are documented at a high level; a future improvement would add `environment.yml`, `renv.lock`, or container instructions.
 - A future extension could test the workflow on a small, fully public MAG/bin dataset with documented accession, license, and reuse notes.

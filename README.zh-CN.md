@@ -37,11 +37,15 @@
 
 - [Documentation Index](docs/README.md)
 - [中文文档目录](docs/zh/README.md)
+- [环境与依赖说明](docs/zh/环境与依赖说明.md)
+- [Demo 复现路线图](docs/zh/Demo_复现路线图.md)
 - [Binning / MAG 分析全流程理解笔记](docs/zh/Binning_MAG_分析全流程理解笔记.md)
 - [MAG 注释与环境配置实操笔记](docs/zh/MAG_注释与环境配置实操笔记.md)
 
 英文说明：
 
+- [Environment Guide](docs/en/environment.md)
+- [Demo Reproduction Guide](docs/en/demo_reproduction_guide.md)
 - [Binning / MAG Workflow Overview](docs/en/binning_mag_workflow_overview.md)
 - [MAG Annotation And Downstream Workflow Notes](docs/en/mag_annotation_downstream_workflow_notes.md)
 

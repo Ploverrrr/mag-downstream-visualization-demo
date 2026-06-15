@@ -108,6 +108,8 @@ Start here: [Documentation Index](docs/README.md)
 
 Key workflow guides:
 
+- [Environment Guide](docs/en/environment.md)
+- [Demo Reproduction Guide](docs/en/demo_reproduction_guide.md)
 - [Binning / MAG Workflow Overview](docs/en/binning_mag_workflow_overview.md)
 - [MAG Annotation And Downstream Workflow Notes](docs/en/mag_annotation_downstream_workflow_notes.md)
 - [中文文档目录](docs/zh/README.md)

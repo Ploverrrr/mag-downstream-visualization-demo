@@ -6,12 +6,16 @@ These notes are adapted from the cleaned Chinese notes, but they are written as 
 
 ## Documents
 
+- [Environment Guide](./environment.md)
+- [Demo Reproduction Guide](./demo_reproduction_guide.md)
 - [Binning / MAG Workflow Overview](./binning_mag_workflow_overview.md)
 - [MAG Annotation And Downstream Workflow Notes](./mag_annotation_downstream_workflow_notes.md)
 
 ## Chinese Notes
 
 - [中文文档目录](../zh/README.md)
+- [环境与依赖说明](../zh/环境与依赖说明.md)
+- [Demo 复现路线图](../zh/Demo_复现路线图.md)
 - [Binning / MAG 分析全流程理解笔记](../zh/Binning_MAG_分析全流程理解笔记.md)
 - [MAG 注释与环境配置实操笔记](../zh/MAG_注释与环境配置实操笔记.md)
 

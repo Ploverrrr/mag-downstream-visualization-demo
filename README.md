@@ -1,5 +1,7 @@
 # MAG Downstream Visualization Demo
 
+Languages: English | [中文](README.zh-CN.md)
+
 This repository is a public-safe portfolio demo of downstream metagenomic MAG analysis organization. It shows how R, Python, and Bash can be used to organize functional annotation outputs, apply MAG-level summary and quality-filtering logic, and generate reproducible visualization modules without publishing private sequence data, raw reads, external databases, or manuscript-sensitive results.
 
 ## Overview
@@ -102,12 +104,18 @@ The standard abundance/taxonomy/function modules under `analysis_figure/01_stand
 
 ## Documentation
 
-Narrative workflow notes are available in `docs/`:
+Start here: [Documentation Index](docs/README.md)
+
+Key workflow guides:
+
+- [Binning / MAG Workflow Overview](docs/en/binning_mag_workflow_overview.md)
+- [MAG Annotation And Downstream Workflow Notes](docs/en/mag_annotation_downstream_workflow_notes.md)
+- [中文文档目录](docs/zh/README.md)
+
+Documentation directories:
 
 - `docs/en/` contains English workflow guides for binning/MAG concepts and annotation/downstream analysis.
 - `docs/zh/` contains Chinese workflow notes adapted from cleaned personal study and implementation notes.
-
-Start from `docs/README.md` for the full documentation index.
 
 ## Annotation And Data Collection
 

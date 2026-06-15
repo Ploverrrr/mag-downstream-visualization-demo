@@ -30,6 +30,9 @@ This is not a full raw-read metagenomics pipeline and should not be interpreted 
 ├── annotation_data/
 │   ├── 01_annotation/          # Annotation workflow scripts/templates
 │   └── 02_data_collect/        # Python/Bash collection and toy-metadata scripts
+├── docs/
+│   ├── en/                     # English workflow notes
+│   └── zh/                     # Chinese workflow notes
 └── analysis_figure/
     ├── 01_standard_abundance_taxonomy_figures/   # Template abundance/taxonomy plots
     ├── 02_standard_function_figures/             # Template function-summary plots
@@ -96,6 +99,15 @@ Rscript plot_hgt_circular_tree_public_safe.R
 ```
 
 The standard abundance/taxonomy/function modules under `analysis_figure/01_standard_abundance_taxonomy_figures/` and `analysis_figure/02_standard_function_figures/` are templates. They require compatible shared tables under `analysis_figure/data/`, which can be generated locally from public/toy annotation outputs or built from user-provided abundance/design tables.
+
+## Documentation
+
+Narrative workflow notes are available in `docs/`:
+
+- `docs/en/` contains English workflow guides for binning/MAG concepts and annotation/downstream analysis.
+- `docs/zh/` contains Chinese workflow notes adapted from cleaned personal study and implementation notes.
+
+Start from `docs/README.md` for the full documentation index.
 
 ## Annotation And Data Collection
 

@@ -13,11 +13,14 @@
 - [Binning / MAG 分析全流程理解笔记](./Binning_MAG_分析全流程理解笔记.md)
 - [MAG 注释与环境配置实操笔记](./MAG_注释与环境配置实操笔记.md)
 
-## 后续整理重点
+## 对应英文文档
 
-当前版本仍尽量保留原始笔记的内容结构，下一轮整理可以重点处理：
+- [English documentation index](../en/README.md)
+- [Binning / MAG Workflow Overview](../en/binning_mag_workflow_overview.md)
+- [MAG Annotation And Downstream Workflow Notes](../en/mag_annotation_downstream_workflow_notes.md)
 
-- 统一标题层级和章节编号；
-- 删除重复或明显草稿化的小节；
-- 将剩余的个人笔记式表述改成更适合公开复现流程的说明；
-- 让命令示例与仓库中已有的脚本和依赖准备文档保持一致。
+## 维护原则
+
+- 中文文档可以保留一定学习笔记风格，但不应包含本地路径、私有项目编号或真实样本信息；
+- 环境配置、数据库下载和脚本运行方式应以仓库中的 README 与脚本为准；
+- 如果中文说明中提到具体资源文件，应能链接到对应模块说明或资源准备脚本。

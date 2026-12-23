@@ -1,29 +1,14 @@
-# MAG Downstream Visualization Demo
+# Comparing microbial functions across genomes
 
-Languages: English | [中文](README.zh-CN.md)
+[中文](README.zh-CN.md) · [Quick start](#quick-start) · [More figures](#selected-demo-outputs)
 
-This repository is a public-safe portfolio demo of downstream metagenomic MAG analysis organization. It shows how R, Python, and Bash can be used to organize functional annotation outputs, apply MAG-level summary and quality-filtering logic, and generate reproducible visualization modules without publishing private sequence data, raw reads, external databases, or manuscript-sensitive results.
+Which markers distinguish groups of metagenome-assembled genomes (MAGs)? This project uses Python to organise annotation tables, R to compare groups and draw figures, and Bash to run the workflow. The examples use simulated inputs.
 
-## Overview
+![Marker prevalence across four genome groups](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/figures/functional_type_marker_panel_main.png)
 
-The project starts after MAG/bin generation and focuses on downstream work:
+Read across a row to compare markers within one genome group. Darker blue indicates a larger proportion of genomes with a marker. Larger dots indicate higher weighted prevalence.
 
-- organizing annotation scripts for Prokka/COG, KEGG/KOfam, GO/eggNOG, CAZy, and optional phylogenetic context;
-- collecting annotation outputs into plotting-ready summary tables;
-- preparing toy/public-safe MAG metadata, abundance, and weighted functional matrices;
-- demonstrating MAG-level visualizations, marker panels, candidate-space figures, and tree annotation layouts;
-- documenting which materials are intentionally excluded from a public repository.
-
-This is not a full raw-read metagenomics pipeline and should not be interpreted as a release of scientific results. This demo focuses on downstream MAG interpretation and visualization rather than raw-read processing or genome binning.
-
-## What This Repository Demonstrates
-
-- Reproducible scientific workflow layout for MAG downstream analysis.
-- Functional annotation output integration across common bioinformatics tools.
-- MAG-level filtering and summarization patterns for quality-controlled downstream tables.
-- Public-safe conversion of private research-derived workflow structure into toy/simulated demo materials.
-- R-based figure modules, Python data wrangling scripts, and Bash orchestration.
-- Documentation choices for a GitHub portfolio repository.
+[Input table](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/outputs/demo_functional_type_marker_summary.csv) · [Plotting script](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/plot_functional_type_marker_panel_public_safe.R) · [Marker panel](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/)
 
 ## Repository Structure
 
@@ -43,12 +28,6 @@ This is not a full raw-read metagenomics pipeline and should not be interpreted 
 ```
 
 ## Selected Demo Outputs
-
-**Functional annotation summary**
-
-![Functional annotation summary](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/figures/functional_type_marker_panel_main.png)
-
-*Functional annotation summary showing marker evidence across public-safe demo MAG functional types.*
 
 **Integrated MAG trait-space visualization**
 

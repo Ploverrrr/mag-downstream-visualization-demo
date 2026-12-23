@@ -1,10 +1,14 @@
-# MAG 下游可视化 Demo
+# 用功能标记比较微生物基因组
 
-语言： [English](README.md) | 中文
+[English](README.md) · [更多图件](#demo-图形)
 
-这个仓库是一个适合公开展示的 MAG 下游分析与可视化 demo。它展示了如何用 R、Python 和 Bash 整理 MAG 功能注释结果、构建下游分析表格、生成可复现的图形模块，同时避免公开私有序列数据、真实样本信息、外部数据库或仍处于研究阶段的敏感结果。
+哪些功能标记能区分不同的宏基因组组装基因组（MAG）类群？这个示例使用模拟数据，以 Python 整理注释表，使用 R 汇总和绘图。
 
-这个项目不是从 raw reads 开始的完整宏基因组分析流程，也不是科学结果发布。它的重点是：在已经获得 clean bins / representative MAGs 或注释结果之后，如何组织注释、汇总表格和下游图形。
+![不同类群的功能标记分布](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/figures/functional_type_marker_panel_main.png)
+
+每行对应一个类群。颜色越深，携带该标记的基因组占比越高。圆点越大，该标记的加权出现率越高。
+
+[输入表](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/outputs/demo_functional_type_marker_summary.csv) · [绘图代码](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/plot_functional_type_marker_panel_public_safe.R)
 
 ## 项目重点
 
@@ -59,10 +63,6 @@
 ## Demo 图形
 
 这个仓库已经包含一些 public-safe demo 图，用于展示图形风格和模块组织方式。这些图不代表真实生物学结论。
-
-**功能注释 summary**
-
-![Functional annotation summary](analysis_figure/03_publication_style_integrated_figures/02_functional_type_marker_panel/figures/functional_type_marker_panel_main.png)
 
 **MAG trait-space visualization**
 

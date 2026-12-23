@@ -306,6 +306,7 @@ main_plot <- ggplot(
   ) +
   facet_grid(
     . ~ module_group,
+    labeller = labeller(module_group = function(x) sub("Module group ", "Group ", x)),
     scales = "free_x",
     space = "free_x"
   ) +
@@ -558,6 +559,7 @@ top_plot <- ggplot(
   ) +
   facet_grid(
     . ~ module_group,
+    labeller = labeller(module_group = function(x) sub("Module group ", "Group ", x)),
     scales = "free_x",
     space = "free_x"
   ) +
